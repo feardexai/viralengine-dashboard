@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ViralEngine Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body style="font-family: Arial; padding: 20px;">
+  <h2>🔥 ViralEngine Dashboard</h2>
+
+  <p>Backend URL:</p>
+  <input id="backend" style="width:100%; padding:10px;" value="https://fearbhim-viralengine.hf.space" />
+
+  <p>Paste TikTok Link:</p>
+  <input id="link" style="width:100%; padding:10px;" placeholder="https://www.tiktok.com/..." />
+
+  <button onclick="ignite()" style="margin-top:15px; width:100%; padding:15px; font-size:18px;">
+    🚀 IGNITE
+  </button>
+
+  <p id="status" style="margin-top:20px;"></p>
+
+  <script>
+    async function ignite() {
+      const backend = document.getElementById("backend").value;
+      const link = document.getElementById("link").value;
+      document.getElementById("status").innerText = "Submitting...";
+
+      try {
+        const res = await fetch(backend + "/submit", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ url: link })
+        });
+
+        const data = await res.json();
+        document.getElementById("status").innerText = JSON.stringify(data, null, 2);
+      } catch (e) {
+        document.getElementById("status").innerText = "ERROR: " + e;
+      }
+    }
+  </script>
+</body>
+  </html>
